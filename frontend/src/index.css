@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen antialiased;
+    background-color: #e0f2fe;
+    background-image:
+      linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.92)),
+      url("/medical-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #334155;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl p-6 border border-medical-border bg-white;
+    box-shadow: 0 1px 3px 0 rgb(15 76 129 / 0.06), 0 1px 2px -1px rgb(15 76 129 / 0.06);
+  }
+
+  .card-medical {
+    @apply card border-l-4 border-medical-teal;
+  }
+
+  .btn-primary {
+    @apply font-semibold py-3 px-6 rounded-lg transition-all duration-200
+           bg-medical-teal text-white
+           hover:bg-medical-tealLight
+           focus:ring-2 focus:ring-medical-teal focus:ring-offset-2
+           shadow-medical hover:shadow-medical-lg;
+  }
+
+  .btn-secondary {
+    @apply font-semibold py-3 px-6 rounded-lg border-2 border-medical-navy text-medical-navy
+           hover:bg-medical-navy hover:text-white transition-all duration-200;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-medical-navy tracking-tight;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200;
+  }
+}

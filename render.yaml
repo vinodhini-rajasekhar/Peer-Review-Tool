@@ -1,0 +1,16 @@
+# Render.com one-click deploy: one URL to share
+# https://render.com - free tier available
+# Use Docker so frontend + backend build and run as one service.
+
+services:
+  - type: web
+    name: prs-peer-review
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+
+    envVars:
+      - key: PRODUCTION
+        value: "1"
+      - key: OPENAI_API_KEY
+        sync: false  # Set in Render Dashboard → Environment
